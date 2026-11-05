@@ -275,9 +275,16 @@ export default function Radar() {
                 </div>
               )}
 
-              {aiResult && (
-                                  <div className="flex gap-3 mt-4">
-                    {/* Главная кнопка */}
+                            {aiResult && (
+                <div className="mt-2 animate-in fade-in duration-300">
+                  
+                  {/* БЛОК С ТЕКСТОМ ОТКЛИКА */}
+                  <div className="bg-black/60 border border-purple-500/30 rounded-xl p-5 text-slate-200 text-sm leading-relaxed relative group mb-4">
+                    {aiResult}
+                  </div>
+                  
+                  {/* КНОПКИ */}
+                  <div className="flex gap-3">
                     <button 
                       onClick={handleCopyAndOpen}
                       className="flex-1 bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 text-white font-bold py-3 rounded-xl flex items-center justify-center gap-2 transition-all shadow-[0_0_15px_rgba(147,51,234,0.3)] hover:shadow-[0_0_25px_rgba(147,51,234,0.5)]"
@@ -285,7 +292,6 @@ export default function Radar() {
                       <ExternalLink size={16} /> Скопировать и открыть
                     </button>
 
-                    {/* Кнопка перегенерации */}
                     <button 
                       onClick={generateResponse}
                       className="px-4 bg-white/5 hover:bg-white/10 text-purple-300 rounded-xl transition-colors border border-white/10"
@@ -294,6 +300,7 @@ export default function Radar() {
                       <RefreshCw size={18} />
                     </button>
                   </div>
+                </div>
               )}
             </div>
           </div>
